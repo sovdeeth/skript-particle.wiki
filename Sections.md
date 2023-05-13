@@ -5,8 +5,9 @@ draw [shape[s]] %shapes% [%-directions% %-locations/entities%] [to %-players%] f
 ```
 
 Draws the given shapes at the given locations. The shapes will be drawn in the order they are given.
-The code inside the draw shape section will be executed before drawing begins, and will not affect the original shapes.
+The code inside the draw shape section will be executed before drawing begins. You can use `event-shape` or `drawn shape` to get the shape being drawn. Modifying this shape affects the end result, but it does not modify the original shape!
 This means you can set particle data, or change the shape's location, rotation, or scale, without affecting the shape the next time it's drawn.
+**Note that this means the section is run once for each shape!** This is the same way the spawn section works in Skript. This is subject to change if people find it cumbersome.
 
 By default, this effect will run asynchronously, meaning it will do all the calculation and drawing on a separate thread, instead of blocking your server's main thread.
 This is much better if you want to draw a lot of shapes at once, or if you want to draw large and complex shapes.
