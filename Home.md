@@ -6,7 +6,7 @@ To use Skript-Particle, download the most recent jar from the Releases page and 
 
 ## Beta
 
-Note that Skript-Particle is currently in BETA. This means there will likely be a lot of issues and a high volume of small updates released. Using this addon on production servers is NOT ADVISED. Please report any issues found to this github repository.
+Note that Skript-Particle is currently in BETA. This means there will likely be a lot of issues and a high volume of small updates released. Using this addon on production servers is NOT ADVISED. **Please report any issues found to this github repository.** Suggestions and small tweaks are also welcome!
 
 ## Getting started
 
