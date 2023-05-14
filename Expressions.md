@@ -21,6 +21,15 @@ set particle of {_shape} to dust using dustOption(red, 1) with force
 
 ***
 
+## Drawn Shape
+```
+[the] drawn shape
+```
+
+Can be used in the `draw shape` section to modify the shape being drawn without affecting the original shape.
+
+***
+
 ## Last Created Custom Particle
 **WORK IN PROGRESS**
 ```
