@@ -2,7 +2,7 @@
 
 **Skript-Particle requires Skript 2.7+, Java 17, and is supported on Minecraft 1.17.1, 1.18.2, 1.19.x. Any other versions will not be supported**
 
-Skript-Particle has two separate jars in each release. One is for pre-1.19.4, the other for 1.19.4+. Please ensure you download the correct version for your server. Simply put the jar into your plugins folder, restart your server, and run `/sk info` to ensure it shows up as a Skript addon.
+To use Skript-Particle, download the most recent jar from the Releases page and simply put the jar into your plugins folder, restart your server, and run `/sk info` to ensure it shows up as a Skript addon.
 
 ## Beta
 
