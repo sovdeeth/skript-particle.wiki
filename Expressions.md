@@ -331,7 +331,7 @@ set {_shape} to solid sphere with radius 10
 ***
 ## Particle Spherical Cap
 ```
-[a] spherical (cap|sector) (with|of) radius %number% and [cutoff] angle [of] %number% [degrees|radians]"
+[a] spherical (cap|sector) (with|of) radius %number% and [cutoff] angle [of] %number% [degrees|radians]
 ```
 
 Creates a spherical cap or spherical sector shape with the given radius and cutoff angle. The radius must be greater than 0.
@@ -344,6 +344,39 @@ This expression uses the fibonacci style of sphere to spread out points.
 ```
 set {_shape} to spherical cap with radius 10 and angle 45 degrees
 set {_shape} to a spherical sector of radius 3 and angle 90 degrees
+```
+
+***
+## Particle Heart
+```
+[a] [solid] heart [shape] (with|of) width %number%[,] [and] length %number%[[,] [and] eccentricity %-number%]
+```
+
+Creates a heart shape with the given width and height, and optionally eccentricity. The width (x) and length (z) must be greater than 0.
+The eccentricity defaults to 3, but must be at least 1. This determines how round/pointy the heart is. Values between 1 and 5 are recommended.
+Note that the width and length are not exact, but they're roughly the width and length of the heart.
+Finally, this shape does not support the particle count expression and its particle density is not uniform. If anyone knows a good way to compute the complete elliptic integral of the second kind, please let me know.
+
+**Examples:**
+```
+set {_heart} to heart with width 5 and length 4
+set {_heart} to heart shape with width 5, length 7, and eccentricity 2
+draw a heart of width 2 and length 2 at player
+```
+
+***
+## Particle Star
+```
+[a] [solid] star with %number% points(,| and) inner radius %number%[,] and outer radius %number%
+```
+
+Creates a star shape with the given number of points, inner radius, and outer radius. The number of points must be at least 2, and the inner and outer radii must be greater than 0.
+Note that "points" in this context is referring to the tips of the star, not the number of particles.
+
+**Examples:**
+```
+set {_shape} to star with 5 points, inner radius 1, and outer radius 2
+draw a star with 4 points, inner radius 2, and outer radius 4 at player
 ```
 
 # Properties
@@ -673,4 +706,40 @@ Changing this will change the style of the shape accordingly.
 set style of {_shape} to solid
 set {_shape}'s style to wireframe
 set style of {_shape} to hollow
+```
+
+***
+
+## Star Points
+```
+star points of %shapes%
+%shapes%'[s] star points
+```
+
+Returns the number of points on a star. This is the number of points on the star, not the number of particles drawn.
+Changing this will change the number of points on the star. The number of points must be at least 2.
+
+**Examples:**
+```
+set {_shape}'s star points to 5
+set star points of {_shape} to 10
+set star points of {_shape} to 2 * (star points of {_shape})
+```
+
+***
+
+## Star Inner/Outer Radius
+```
+(inner|outer) radius of %shapes%
+%shapes%'[s] (inner|outer) radius
+```
+
+Returns the inner or outer radius of a star. The inner radius is the distance from the center of the star to the innermost points, and likewise the outer radius is the distance to the tips of the star.
+Changing this will change the size of the star. Both radii must be greater than 0.
+
+**Examples:**
+```
+set {_star} to a star with 5 points, inner radius 1, and outer radius 2
+set {_star}'s inner radius to 2
+set {_star}'s outer radius to 3
 ```
